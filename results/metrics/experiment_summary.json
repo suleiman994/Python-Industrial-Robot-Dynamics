@@ -1,0 +1,61 @@
+{
+  "series": "Robotics",
+  "phase": 5,
+  "topic": "Dynamics of industrial robots",
+  "model_equation": "M(q) q_ddot + C(q,q_dot) q_dot + g(q) + f(q_dot) = tau",
+  "mass_matrix": {
+    "minimum_eigenvalue": 0.1400666232206857,
+    "maximum_condition_number": 46.97698008738307,
+    "minimum_determinant": 0.9216000000000002,
+    "skew_symmetry_property_error": 0.0
+  },
+  "inverse_forward_consistency": {
+    "maximum_acceleration_error_norm_rad_s2": 5.1958556165892944e-14,
+    "mean_acceleration_error_norm_rad_s2": 3.206825969105295e-15
+  },
+  "energy": {
+    "frictionless_energy_drift_percent": 2.8078014783001993e-05,
+    "friction_energy_change_j": -86.56944249898353
+  },
+  "gravity_compensation": {
+    "exact_compensation_acceleration_norm_rad_s2": 0.0
+  },
+  "payload": {
+    "maximum_payload_kg": 8.0,
+    "joint_1_torque_increase_nm": 114.66154265734555,
+    "joint_2_torque_increase_nm": 50.22003867128439
+  },
+  "controller_comparison": [
+    {
+      "controller": "PD",
+      "joint_position_rmse_rad": 0.41030067460579006,
+      "maximum_error_norm_rad": 0.8833236754278597,
+      "settling_time_0p03_rad_s": NaN,
+      "maximum_torque_norm_nm": 89.50737849215756,
+      "control_energy_nm2_s": 22847.788259143796
+    },
+    {
+      "controller": "PD_plus_gravity",
+      "joint_position_rmse_rad": 0.02865211164433525,
+      "maximum_error_norm_rad": 0.2726291444947823,
+      "settling_time_0p03_rad_s": 2.298,
+      "maximum_torque_norm_nm": 73.90416893163321,
+      "control_energy_nm2_s": 30046.23938799087
+    },
+    {
+      "controller": "Computed_torque",
+      "joint_position_rmse_rad": 0.025689972122153907,
+      "maximum_error_norm_rad": 0.2726291444947823,
+      "settling_time_0p03_rad_s": 0.43,
+      "maximum_torque_norm_nm": 81.03245144973953,
+      "control_energy_nm2_s": 30446.941848052466
+    }
+  ],
+  "important_notes": [
+    "The mass matrix is symmetric and positive definite for the tested physical parameters.",
+    "The Coriolis matrix is not unique, but the selected matrix produces the required C(q,q_dot)q_dot vector and satisfies the skew-symmetry energy property.",
+    "Gravity compensation cancels static gravity only when the model and payload are accurate.",
+    "Computed torque uses the nonlinear model inside the control law and is sensitive to model mismatch.",
+    "This is an educational planar two-link model, not a commercial robot parameter set."
+  ]
+}
